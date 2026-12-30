@@ -6,11 +6,15 @@
 
 | Canal | Kodi | Plateforme | Publication |
 |---|---|---|---|
-| `piers-22` | 22.0 RC2 | Orbis x86-64 | ⚪ Non qualifiée |
+| [`piers-22`](channels/piers-22/catalogue.md) | 22.0 RC2 | Orbis x86-64 | ⚪ Non qualifiée |
 
 Chaque canal possède un manifeste dans `channels/<canal>/channel.json` : génération Kodi, code de version, API binaire (minimum et version courante), commit Kodi exact et état du chargeur. Les générations ultérieures ont leurs propres chemins ; une rupture d'ABI dans une génération entraîne un canal distinct, jamais un repli vers des binaires incompatibles.
 
 Kodi sélectionne explicitement son canal. Les attributs `minversion`/`maxversion` de `<dir>` dans Kodi sont comparés à **xbmc.addon**, pas au numéro majeur de Kodi ; ils ne suffisent donc pas à isoler Piers. Voir [Kodi #948](https://github.com/Nabouna32/Kodi-PS4/issues/948).
+
+## 📋 Inventaire canonique
+
+[Catalogue Piers 22](channels/piers-22/catalogue.md) : 271 entrées de toutes les plateformes amont, états de portage, versions, recettes et dépendances. Les dix modules déjà portés statiquement sont identifiés, mais ne sont pas encore des binaires installables à la demande. La [grille PS4 de Kodi](https://github.com/Nabouna32/Kodi-PS4/blob/main/docs/suivi-tests-console.md) reste la référence des résultats matériels.
 
 ## 🧪 Validation
 
