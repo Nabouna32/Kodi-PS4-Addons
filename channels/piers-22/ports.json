@@ -1,0 +1,216 @@
+{
+  "channel": "piers-22",
+  "kodi_commit": "163ee9ce861e2f8201892a54d436d71473fb6450",
+  "ports": {
+    "imagedecoder.raw": {
+      "license_declared": null,
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/raw/0001-orbis-safe-raw-copy.patch": "ec441e91f935402196d8afe3e5d1a532ed2ead77d5681c0548454e62f6c106e6",
+        "toolchain/raw/0002-orbis-raw-memory-budget.patch": "40dcfc991eefd994ad3e395e115404303cdd8960d5884fd578f8f9dab6da61d2",
+        "toolchain/raw/CMakeLists.txt": "adba83b62fb4e7fb77967be0fa625787c58148b53b21cdbc05de18c47b809ff5",
+        "toolchain/raw/lock.json": "604e30ccbee296b202b338e251935d578e21f56263acee01aaf16b5060b7285b",
+        "toolchain/scripts/build-piers-raw.sh": "b6a0d1e378ad12e71c5f7f04dec0d94189c67d39a548540f83969986daf53065",
+        "toolchain/scripts/stage-raw.py": "8e33cb188a4ff4e45bc123070f828c7d48a1e77b22869f79370395f903aef226"
+      },
+      "source_cache_hint": {
+        "path": "imagedecoder.raw-bdb4b30798fdbafc97c7250d7336d452602646b8.tar.gz",
+        "root": "cache"
+      },
+      "source_commit": "bdb4b30798fdbafc97c7250d7336d452602646b8",
+      "source_sha256": "ee4692563acff8fce4d77ffd629778d9df3cb516825b7a74ffc80f25d902f419",
+      "source_url": "https://codeload.github.com/xbmc/imagedecoder.raw/tar.gz/bdb4b30798fdbafc97c7250d7336d452602646b8",
+      "state": "source-port-static",
+      "version": "22.1.1"
+    },
+    "inputstream.adaptive": {
+      "license_declared": null,
+      "license_sha256": "48632d57fbb6ab8f50cbf4deced5c91e733fa7ff292687c4816b77f28e483df9",
+      "recipe_files": {
+        "toolchain/adaptive/CMakeLists.txt": "42b645f36a6c93960622703c8e554e8b359a63ad3e867eebac56247110f01e5d",
+        "toolchain/adaptive/upstream.lock.json": "b99fb92c355ec61322f5d532081f467d7aed4db9572c02921f94ac3dfba43391",
+        "toolchain/scripts/build-piers-adaptive.sh": "51b9a12c1e892f98ac864dc8d73cf534f6ae119c0448461de22377cacbf3461d",
+        "toolchain/scripts/stage-adaptive.py": "8074cd309ff050825283b3f8ad76c914ad6d387b10e000b1ca4921a5945a2c5d"
+      },
+      "source_cache_hint": {
+        "path": "adaptive/isa-b164cd84d849e0a4e0fbba52fa21342ed6aa8e0d.tar.gz",
+        "root": "work"
+      },
+      "source_commit": "b164cd84d849e0a4e0fbba52fa21342ed6aa8e0d",
+      "source_sha256": "db710fdd5d19e96f04b53960b6ef079cd72899c15bda22789051f21d3790a02b",
+      "source_url": "https://codeload.github.com/xbmc/inputstream.adaptive/tar.gz/b164cd84d849e0a4e0fbba52fa21342ed6aa8e0d",
+      "state": "source-port-static",
+      "version": "22.3.25"
+    },
+    "inputstream.ffmpegdirect": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/ffmpegdirect/0001-orbis-direct-only.patch": "6943bf39934cb4a5383634368453f0f6e6a1691b5b55c602fbd3fc7da7a8954e",
+        "toolchain/ffmpegdirect/0002-orbis-explicit-program.patch": "4996bf8d4d6dc6136ce29ca58435f777ee70b7d1211bb2160b20ef20382294c0",
+        "toolchain/ffmpegdirect/0003-explicit-time-header.patch": "ebe63fef27cecada4f6e183c117f98b10d5e62e8d8c6b859ee2e3c9d5c4a8ab8",
+        "toolchain/ffmpegdirect/CMakeLists.txt": "f8c3de97d393c2ceda13c25e287e9dac8e551991786b95db5f365ac23befc0b8",
+        "toolchain/ffmpegdirect/lock.json": "008daf67ac8117b75d1d984520a83132b9c5546d9bdb619339b772e66b17a10f",
+        "toolchain/scripts/build-piers-ffmpegdirect.sh": "950c8f3e01073c2f65791aac352ebff21550ec8ac3d35d51a84a4b61489f914e",
+        "toolchain/scripts/stage-ffmpegdirect.py": "debd7789dc128bc848ad2bcd8d8b704ee8d41c10c4894e354d89656830ffd005"
+      },
+      "source_cache_hint": {
+        "path": "ffmpegdirect/inputstream.ffmpegdirect.tar.gz",
+        "root": "work"
+      },
+      "source_commit": "0a5d6d8516c1b6eb06d22964ede2c2ebd3be9665",
+      "source_sha256": "c43fc6d48d6cb4bd4d6d63734b11c96d48790aeccef82cf6d382d8e444f9a8cc",
+      "source_url": "https://codeload.github.com/xbmc/inputstream.ffmpegdirect/tar.gz/0a5d6d8516c1b6eb06d22964ede2c2ebd3be9665",
+      "state": "source-port-static",
+      "version": "22.2.12"
+    },
+    "inputstream.rtmp": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/rtmp/0001-orbis-direct-rtmp.patch": "67cbb140c5aaac13d7affe808ba76e958a5a0f295a36476742fef968c43d4304",
+        "toolchain/rtmp/CMakeLists.txt": "e6df775c01a203c4f75ed85106c3be17d86c7a4a3caf85dc8654852912023d0d",
+        "toolchain/rtmp/lock.json": "d05b0c6baa18ecb618a902c9f5c316ab79068ab5bcac10eff1af627e02bef1bc",
+        "toolchain/scripts/build-piers-rtmp.sh": "2cbd92d4f82f60f055b65b046dea823286682cec5d0c20a3a1eac707b5b0eed9",
+        "toolchain/scripts/stage-rtmp.py": "67e52c0fa4d33b881e8873d0e2197d7b9d369124c32a471f2a59f303e3dd250f"
+      },
+      "source_cache_hint": {
+        "path": "inputstream.rtmp-22.1.3.tar.gz",
+        "root": "cache"
+      },
+      "source_commit": "de59f7862fe677b91a6453f522a5292e9836d0f6",
+      "source_sha256": "df40825f2b8fd16ac2b1fdc4c3182b1e60553fa31fccecef527dff71a1c7c6f4",
+      "source_url": "https://codeload.github.com/xbmc/inputstream.rtmp/tar.gz/de59f7862fe677b91a6453f522a5292e9836d0f6",
+      "state": "source-port-static",
+      "version": "22.1.3"
+    },
+    "pvr.hts": {
+      "license_declared": null,
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/htsp/0001-orbis-explicit-htsp.patch": "7c7dc605404ef92884e84404835e59a41842de1d81e0dcec6a5807179064e80f",
+        "toolchain/htsp/0002-orbis-bounded-htsp-socket.patch": "c0342a8aea1f52d2c0cd27d6e27ab200d92cfbf02dff66d6428037df55840f83",
+        "toolchain/htsp/0003-explicit-time-header.patch": "92a12284b5584e9329d1db6d634f477be78a0c3ef6ddcce25e5f7c2b98bd8d1e",
+        "toolchain/htsp/0004-explicit-stdlib-header.patch": "53404c7553bb1fcf5c42d03f15b50b8d7471dc1f9442db0c2ac90dbabc6a1e02",
+        "toolchain/htsp/CMakeLists.txt": "0dc3aaba2b0c0cb21a9e1f61ac54767e0b3b1d3ac2e6a375ca32f346c12f9379",
+        "toolchain/htsp/lock.json": "e64d4afbcaea9f0da27e8bb314336c7326958fc8c01ded668b847f9ae0d4d636",
+        "toolchain/scripts/build-piers-htsp.sh": "34683c956854d0711d27ffd052fb04277dea09c15540f575884e0a3b657d8a1e",
+        "toolchain/scripts/stage-htsp.py": "be48a23fc50b7f51dee6b4f41d0413972e650c0fb8ad4d7ceec0c0831111eef3"
+      },
+      "source_cache_hint": {
+        "path": "pvr.hts-875bdd181ccf91262ab7043e20f7f25d966f7d04.tar.gz",
+        "root": "cache"
+      },
+      "source_commit": "875bdd181ccf91262ab7043e20f7f25d966f7d04",
+      "source_sha256": "6af6337482cacea9772d02089e0dfa536b092d3ec7f1529456e537aee12f6831",
+      "source_url": "https://codeload.github.com/kodi-pvr/pvr.hts/tar.gz/875bdd181ccf91262ab7043e20f7f25d966f7d04",
+      "state": "source-port-static",
+      "version": "22.9.8"
+    },
+    "pvr.iptvsimple": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/iptvsimple/0001-orbis-local-pvr.patch": "5d6ee5c1454f7b94a6ee684109423879b60db2eca6a6c01df88bf78ad8f979ea",
+        "toolchain/iptvsimple/0002-orbis-bounded-xmltv.patch": "0b32ee0d209d261c33396af70b24e801f38b46207df0afca3b71dfa786303f16",
+        "toolchain/iptvsimple/0003-orbis-explicit-remote-pvr.patch": "2943184c78286b788f01804b62d60512b1a1d4063598e38c647b8760842601c1",
+        "toolchain/iptvsimple/CMakeLists.txt": "b680d5a5814b5696e99b47a550855bfbd5028027e431612d716c4fae20a85c63",
+        "toolchain/iptvsimple/lock.json": "aa2e0d1e64ab7da7e2edbb1d61c569c2725d58558301b36e14699dec5e875300",
+        "toolchain/scripts/build-piers-iptvsimple.sh": "cd80937a971c885b86b03e836c2e60ccd30c6d826f56043ee04b66006283566a",
+        "toolchain/scripts/stage-iptvsimple.py": "bf2a03ecd6b907799b13143a10fd967691d87c91bb3f0884dce9d839110a43df"
+      },
+      "source_cache_hint": {
+        "path": "pvr.iptvsimple-22.7.1.tar.gz",
+        "root": "cache"
+      },
+      "source_commit": "28d631f18a6398642c5d89ed0e7b668d1a7a6a33",
+      "source_sha256": "39105599bd6588c710b25ebcb8e48c5f84b18798422fdb7fd9d2ae0eff0adab9",
+      "source_url": "https://codeload.github.com/kodi-pvr/pvr.iptvsimple/tar.gz/28d631f18a6398642c5d89ed0e7b668d1a7a6a33",
+      "state": "source-port-static",
+      "version": "22.7.1"
+    },
+    "pvr.vuplus": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/scripts/build-piers-vuplus.sh": "31c813a7d678d587c2c03cdaf5aa49034063bac665b5b6566cf1614e51f154a4",
+        "toolchain/scripts/stage-vuplus.py": "7ff2eca4984f864a8fa886453a453c840b2e83c2c5b0617f67f8b7fc72ff0443",
+        "toolchain/vuplus/0001-orbis-explicit-connection.patch": "5df13862dcb38595fce0ae1b51ea8e3f25db14378f215d4545c0ec3c44ede9f9",
+        "toolchain/vuplus/CMakeLists.txt": "e8a3386719f05bb4658901314398a7f7e10ad05414b10dbd475b7e78cbb56974",
+        "toolchain/vuplus/lock.json": "25418f69573d38db9e3d2596389fcd1697d00688a26ec10f4046dfdbf2b61ff9"
+      },
+      "source_cache_hint": {
+        "path": "pvr.vuplus-31679405acb6d1c3a08827cef40d4600b33997e9.tar.gz",
+        "root": "cache"
+      },
+      "source_commit": "31679405acb6d1c3a08827cef40d4600b33997e9",
+      "source_sha256": "3dfc36950047226389d664f257a6087691af6d863fb3781ee5bdce432b25a7da",
+      "source_url": "https://codeload.github.com/kodi-pvr/pvr.vuplus/tar.gz/31679405acb6d1c3a08827cef40d4600b33997e9",
+      "state": "source-port-static",
+      "version": "22.3.8"
+    },
+    "vfs.libarchive": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/archive-vfs/0001-orbis-explicit-read-only.patch": "53871af11af459ee6541b95dd99f8bdc43097f90001c31ea75a5d05ec5401a73",
+        "toolchain/archive-vfs/0002-orbis-cpio-newc.patch": "af43420d33ce527cc36ad493dec52565b71f034145617309015b53312686beea",
+        "toolchain/archive-vfs/CMakeLists.txt": "faa3efaf255210f334fbe5b6f06b69c2b83aed6aa38c574c87e72eea379308d3",
+        "toolchain/archive-vfs/lock.json": "0da380930a0132c1494306ca4e024fcc80099a08f406fec24e96b1e3031e3b7d",
+        "toolchain/scripts/build-piers-archive-vfs.sh": "f38186ef463e7ea9bb4f99e351a2027131e8ad578ddcc4ff40c053d4548abad1",
+        "toolchain/scripts/stage-archive-vfs.py": "edc7d1942a8e2a1097615bbe510e10a8aa36c112ad41ca213c16caad311d299d"
+      },
+      "source_cache_hint": {
+        "path": "archive-vfs/vfs.libarchive.tar.gz",
+        "root": "work"
+      },
+      "source_commit": "13e956d734aa4d4c8b9c0f51f24bd9d335453458",
+      "source_sha256": "f9019824516c8fa665621e9ed01c34a71a9c4d7c13bbf8788e39d052649375c7",
+      "source_url": "https://codeload.github.com/xbmc/vfs.libarchive/tar.gz/13e956d734aa4d4c8b9c0f51f24bd9d335453458",
+      "state": "source-port-static",
+      "version": "22.0.3"
+    },
+    "vfs.smb2": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/scripts/build-piers-smb2.sh": "fce3f781e1a0e82254869360c80915dd18a2613abd2c18df630498a4ede75a33",
+        "toolchain/scripts/stage-smb2.py": "e2159de58f7714ac3a7da4d7c02763c62dc77bb56454f064ff232ded5ef54db4",
+        "toolchain/smb2/0001-orbis-read-only.patch": "fea381bac20f5d478ff32d5dbc547574fa652e82d69bbee2070684cd8e5f72dc",
+        "toolchain/smb2/CMakeLists.txt": "33c6758eed1915c000b6cbdcc297a8892fefcd5d103a31d6f4c15978a5356232",
+        "toolchain/smb2/lock.json": "f66930bef2f6080e8a9f6e3efdd1ce68e74f2c77d62c03d02e7db2cd261079cf"
+      },
+      "source_cache_hint": {
+        "path": "smb2/vfs.smb2.tar.gz",
+        "root": "work"
+      },
+      "source_commit": "54446ec4a741ac39a72acf4a61152455621f1e02",
+      "source_sha256": "408329632b332342a8ef3d122996e6aa1ca6f282e713f0435bf587bd37f27019",
+      "source_url": "https://codeload.github.com/xbmc/vfs.smb2/tar.gz/54446ec4a741ac39a72acf4a61152455621f1e02",
+      "state": "source-port-static",
+      "version": "22.0.0"
+    },
+    "visualization.spectrum": {
+      "license_declared": "GPL-2.0-or-later",
+      "license_sha256": "310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af",
+      "recipe_files": {
+        "toolchain/scripts/build-piers-spectrum.sh": "dbc6a3a47df58f89cb11c6b2abc3619fc74846c932397c9e4d62b7be6c0dfef5",
+        "toolchain/scripts/stage-spectrum.py": "8336db2fc6ba8d1de2f4a92d6755309d1b56f160e4a7f438a9b3bf679fad273c",
+        "toolchain/spectrum/0001-orbis-gles3-spectrum.patch": "fa73c31d44f316c0a191f91022a24968dcd2fdecc604a32b23989a038bb22cf4",
+        "toolchain/spectrum/CMakeLists.txt": "dca1d0613b706c8c9dcb26aed06ea09ee52379978774b7cabf50f6e84b8ce659",
+        "toolchain/spectrum/lock.json": "4cf0db5bae2026f9171b29fe8ff01de2f8e8b44a012724e0538f2aab27ca0b6a"
+      },
+      "source_cache_hint": {
+        "path": "visualization.spectrum-35402d2e5809a448e2b640b5967e1bb1c369639d.tar.gz",
+        "root": "cache"
+      },
+      "source_commit": "35402d2e5809a448e2b640b5967e1bb1c369639d",
+      "source_sha256": "fa343c5a655a3215e7bc13236a332cacaa91a1c9de6f2bbc5e2c39ba90acfc88",
+      "source_url": "https://codeload.github.com/xbmc/visualization.spectrum/tar.gz/35402d2e5809a448e2b640b5967e1bb1c369639d",
+      "state": "source-port-static",
+      "version": "22.1.0"
+    }
+  },
+  "schema": 1,
+  "standalone_loader": "unqualified"
+}

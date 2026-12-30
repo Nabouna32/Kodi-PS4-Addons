@@ -16,6 +16,17 @@ Kodi sélectionne explicitement son canal. Les attributs `minversion`/`maxversio
 
 [Catalogue Piers 22](channels/piers-22/catalogue.md) : 271 entrées de toutes les plateformes amont, états de portage, versions, recettes et dépendances. Les dix modules déjà portés statiquement sont identifiés, mais ne sont pas encore des binaires installables à la demande. La [grille PS4 de Kodi](https://github.com/Nabouna32/Kodi-PS4/blob/main/docs/suivi-tests-console.md) reste la référence des résultats matériels.
 
+## 🧱 Première vague : dix ports existants
+
+[Manifeste des ports sources](channels/piers-22/ports.json) : versions et SHA-256 des dix sources déjà portées dans Kodi, licence et empreintes des recettes actuelles. Les recettes statiques existantes restent la référence de départ ; elles ne sont pas un format de distribution autonome. Le contrôle réutilise les archives existantes, sans les copier ni les extraire.
+
+```sh
+python3 -m scripts.ports check
+python3 -m scripts.ports audit-sources --cache /chemin/source-archives --work /chemin/build/piers-rc2
+```
+
+Le portage indépendant devra qualifier le format natif et la liaison, puis le chargement autorisé, l’initialisation, l’installation et la mise à jour par Kodi. Aucun binaire n’est annoncé comme téléchargeable avant cette validation.
+
 ## 🧪 Validation
 
 ```sh
