@@ -1,2 +1,36 @@
-# Kodi-PS4-Addons
-Catalogue multiversion des extensions binaires Kodi pour Orbis
+# Extensions binaires Kodi pour Orbis
+
+📌 Ce dépôt prépare le catalogue complémentaire de Kodi-PS4. Le dépôt officiel Kodi reste la source des extensions indépendantes de la plateforme. Les bibliothèques génériques sont fournies par PS4-Kit.
+
+## 📦 Canaux
+
+| Canal | Kodi | Plateforme | Publication |
+|---|---|---|---|
+| `piers-22` | 22.0 RC2 | Orbis x86-64 | ⚪ Non qualifiée |
+
+Chaque canal possède un manifeste dans `channels/<canal>/channel.json` : génération Kodi, code de version, API binaire (minimum et version courante), commit Kodi exact et état du chargeur. Les générations ultérieures ont leurs propres chemins ; une rupture d'ABI dans une génération entraîne un canal distinct, jamais un repli vers des binaires incompatibles.
+
+Kodi sélectionne explicitement son canal. Les attributs `minversion`/`maxversion` de `<dir>` dans Kodi sont comparés à **xbmc.addon**, pas au numéro majeur de Kodi ; ils ne suffisent donc pas à isoler Piers. Voir [Kodi #948](https://github.com/Nabouna32/Kodi-PS4/issues/948).
+
+## 🧪 Validation
+
+```sh
+python3 scripts/channels.py check
+python3 -m unittest discover -s tests -v
+```
+
+Le manifeste initial est dérivé de la source Kodi, sans inventer des versions :
+
+```sh
+python3 scripts/channels.py derive ../Kodi-PS4 <commit> piers-22
+```
+
+La commande écrit uniquement le JSON sur stdout. Comparer les contrats d'ABI avant d'ajouter un canal ou de changer un manifeste.
+
+## 🚧 Publication
+
+Aucun paquet natif téléchargeable n'est actuellement qualifié. Ce dépôt n'est pas encore un dépôt Kodi installable. Le contrôle actuel refuse tout catalogue non vide et tout état de publication active. La qualification ultérieure devra démontrer le chargement autorisé après installation, la mise à jour et la désinstallation, le SDK et les ABI exacts, la compatibilité des dépendances et la licence de chaque paquet.
+
+Les futurs paquets et index seront distribués par canal via HTTPS, avec métadonnées Kodi officielles, empreintes SHA-256 et versions immuables. Pas de binaire de build historisé dans Git, pas de ZIP simulant un module natif, pas de duplication du socle Kodi.
+
+Suivi : [Kodi #948](https://github.com/Nabouna32/Kodi-PS4/issues/948), [cycle des extensions #285](https://github.com/Nabouna32/Kodi-PS4/issues/285), [Kit #573](https://github.com/Nabouna32/PS4-Kit/issues/573).

@@ -1,0 +1,95 @@
+{
+  "binary_abi": {
+    "kodi.binary.global.audioengine": {
+      "current": "1.1.1",
+      "min": "1.1.0"
+    },
+    "kodi.binary.global.filesystem": {
+      "current": "1.1.11",
+      "min": "1.1.11"
+    },
+    "kodi.binary.global.general": {
+      "current": "1.0.6",
+      "min": "1.0.4"
+    },
+    "kodi.binary.global.gui": {
+      "current": "5.15.1",
+      "min": "5.15.0"
+    },
+    "kodi.binary.global.main": {
+      "current": "2.0.4",
+      "min": "2.0.3"
+    },
+    "kodi.binary.global.network": {
+      "current": "1.0.4",
+      "min": "1.0.0"
+    },
+    "kodi.binary.global.tools": {
+      "current": "1.0.4",
+      "min": "1.0.0"
+    },
+    "kodi.binary.instance.audiodecoder": {
+      "current": "4.0.0",
+      "min": "4.0.0"
+    },
+    "kodi.binary.instance.audioencoder": {
+      "current": "3.0.0",
+      "min": "3.0.0"
+    },
+    "kodi.binary.instance.game": {
+      "current": "8.5.0",
+      "min": "8.2.0"
+    },
+    "kodi.binary.instance.imagedecoder": {
+      "current": "3.1.0",
+      "min": "3.1.0"
+    },
+    "kodi.binary.instance.inputstream": {
+      "current": "3.4.1",
+      "min": "3.4.0"
+    },
+    "kodi.binary.instance.peripheral": {
+      "current": "3.0.2",
+      "min": "3.0.0"
+    },
+    "kodi.binary.instance.pvr": {
+      "current": "9.2.0",
+      "min": "9.2.0"
+    },
+    "kodi.binary.instance.screensaver": {
+      "current": "2.2.0",
+      "min": "2.2.0"
+    },
+    "kodi.binary.instance.shaderpreset": {
+      "current": "1.1.0",
+      "min": "1.1.0"
+    },
+    "kodi.binary.instance.vfs": {
+      "current": "3.0.1",
+      "min": "3.0.1"
+    },
+    "kodi.binary.instance.videocodec": {
+      "current": "2.2.1",
+      "min": "2.1.0"
+    },
+    "kodi.binary.instance.visualization": {
+      "current": "5.0.0",
+      "min": "5.0.0"
+    }
+  },
+  "catalog": [],
+  "channel": "piers-22",
+  "kodi": {
+    "addon_api": "21.90.902",
+    "major": 22,
+    "minor": 0,
+    "source_commit": "163ee9ce861e2f8201892a54d436d71473fb6450",
+    "tag": "RC2",
+    "version_code": "21.90.902"
+  },
+  "loader": {
+    "state": "unqualified"
+  },
+  "platform": "orbis-x86_64",
+  "schema": 1
+}
