@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="imagedecoder.farbfeld" version="0.1.0" name="Farbfeld (Orbis Lab)" provider-name="Kodi-PS4-Addons">
+  <requires>
+    <import addon="kodi.binary.global.main" version="2.0.4" minversion="2.0.3"/>
+    <import addon="kodi.binary.instance.imagedecoder" version="3.1.0" minversion="3.1.0"/>
+  </requires>
+  <extension point="kodi.imagedecoder" library_orbis="libFarbfeld.prx">
+    <support>
+      <mimetype name="image/farbfeld"><extension>.ff</extension></mimetype>
+    </support>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Farbfeld icon decoder for Orbis laboratory tests</summary>
+    <summary lang="fr_FR">Décodage des petites images farbfeld sur Orbis</summary>
+    <description lang="en_GB">Decodes uncompressed farbfeld images up to 128 by 128 pixels.</description>
+    <platform>orbis-x86_64</platform>
+    <license>GPL-2.0-or-later</license>
+  </extension>
+</addon>

@@ -63,3 +63,23 @@ Aucun paquet natif téléchargeable n'est actuellement qualifié. Ce dépôt n'e
 Les futurs paquets et index seront distribués par canal via HTTPS, avec métadonnées Kodi officielles, empreintes SHA-256 et versions immuables. Pas de binaire de build historisé dans Git, pas de ZIP simulant un module natif, pas de duplication du socle Kodi.
 
 Suivi : [Kodi #948](https://github.com/Nabouna32/Kodi-PS4/issues/948), [cycle des extensions #285](https://github.com/Nabouna32/Kodi-PS4/issues/285), [Kit #573](https://github.com/Nabouna32/PS4-Kit/issues/573).
+
+## 🔬 Décodeur farbfeld de laboratoire
+
+[Source originale GPL-2.0-or-later](lab/farbfeld/decoder.c) et [format farbfeld](https://tools.suckless.org/farbfeld/). Une seule instance, images de 1 à 128 pixels par axe, sortie RGBA ou BGRA. Ce témoin indépendant des dix ports teste les tables C de Piers sans allocation entre runtimes. Les trois en-têtes sont vérifiés par SHA-256 contre [Kodi Piers](https://github.com/xbmc/xbmc/tree/d686683a55d50e576dd282f53fb2bf9914931b38/xbmc/addons/kodi-dev-kit/include/kodi). Une modification de contrat exige une nouvelle qualification.
+
+- 🟢 Hôte Linux avec ASan/UBSan, deux chargements dynamiques, quatre instances, contrôle des pixels, du pas et des refus. CI hôte uniquement.
+- 🟢 SDK 368109b et [recette Kit #748](https://github.com/Nabouna32/PS4-Kit/pull/748), bibliothèque PRX autonome, trois exports, archive privée et aperçu d’index contrôlés. Empreintes et preuves dans [#5](https://github.com/Nabouna32/Kodi-PS4-Addons/issues/5).
+- 🟡 Le ZIP est destiné aux contrôles locaux. Les licences du CRT et des composants d’empaquetage restent à revoir avant toute redistribution.
+- ⚪ Chargement PS4 de ce décodeur, installation et cycle Kodi. 🔴 Le refus historique depuis le stockage utilisateur reste à résoudre. Aucun changement de canal ni ajout à l’inventaire amont.
+
+Depuis la racine, avec SDK, LLVM et OPENORBIS définis selon la recette Kit, et un répertoire de sortie neuf hors du dépôt public :
+
+```sh
+export KIT="$(realpath ../ps4-kit)"
+export MODULE_INCLUDE="$(realpath ../Kodi-PS4/xbmc/addons/kodi-dev-kit/include)"
+bash lab/farbfeld/build.sh
+bash lab/farbfeld/build.sh --orbis /tmp/farbfeld-neuf
+```
+
+Le mode `--ci` récupère seulement les trois en-têtes publics épinglés dans un répertoire temporaire. Ne publier ni archive ni index avant le test applicatif complet.

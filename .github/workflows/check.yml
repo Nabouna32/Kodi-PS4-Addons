@@ -12,4 +12,5 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 scripts/channels.py check
       - run: python3 -m scripts.ports check
+      - run: bash lab/farbfeld/build.sh --ci
       - run: python3 -m unittest discover -s tests -v
