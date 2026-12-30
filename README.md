@@ -27,6 +27,16 @@ python3 scripts/channels.py derive ../Kodi-PS4 <commit> piers-22
 
 La commande écrit uniquement le JSON sur stdout. Comparer les contrats d'ABI avant d'ajouter un canal ou de changer un manifeste.
 
+## 🔎 Audit des archives (hors publication)
+
+```sh
+python3 -m scripts.catalog piers-22 /chemin/extension-id-1.0.0.zip
+```
+
+Cette commande lit les archives sans les extraire ni les exécuter. Elle contrôle le dossier et le nom du ZIP, les chemins, les collisions, les liens, le CRC, la plateforme, la présence du fichier déclaré par `library_orbis` et les imports ABI du canal. Le rapport JSON contient l'empreinte SHA-256 de chaque archive, ainsi que l'empreinte d'un aperçu déterministe de l'index XML compressé. Il ne génère ni ZIP ni index distribuable et ne qualifie pas le format du binaire, son origine, sa licence ou son exécution.
+
+Le code Kodi actuel sélectionne `library_orbis` et reconnaît `orbis` / `orbis-x86_64`. Son mécanisme repository vérifie le SHA-256 de l'index compressé et des archives (en-tête HTTP ou fichier `.sha256` adjacent). La distribution effective devra conserver ces contrats ; le catalogue du canal reste vide pour le moment.
+
 ## 🚧 Publication
 
 Aucun paquet natif téléchargeable n'est actuellement qualifié. Ce dépôt n'est pas encore un dépôt Kodi installable. Le contrôle actuel refuse tout catalogue non vide et tout état de publication active. La qualification ultérieure devra démontrer le chargement autorisé après installation, la mise à jour et la désinstallation, le SDK et les ABI exacts, la compatibilité des dépendances et la licence de chaque paquet.
