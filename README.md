@@ -41,6 +41,10 @@ Cette commande lit les archives sans les extraire ni les exécuter. Elle contrô
 
 Le code Kodi actuel sélectionne `library_orbis` et reconnaît `orbis` / `orbis-x86_64`. Son mécanisme repository vérifie le SHA-256 de l'index compressé et des archives (en-tête HTTP ou fichier `.sha256` adjacent). La distribution effective devra conserver ces contrats ; le catalogue du canal reste vide pour le moment.
 
+## 🔐 Contribution et CI
+
+Le dépôt est public, mais la distribution des modules reste fermée. Les changements passent par une PR et la CI GitHub Actions (runner standard) ; la branche `main` est protégée par un ruleset, les fusions sont squash uniquement, et les branches de travail fusionnées sont supprimées. Les contrôles de secrets GitHub sont activés. Les règles de contribution sont dans [AGENTS.md](AGENTS.md).
+
 ## 🚧 Publication
 
 Aucun paquet natif téléchargeable n'est actuellement qualifié. Ce dépôt n'est pas encore un dépôt Kodi installable. Le contrôle actuel refuse tout catalogue non vide et tout état de publication active. La qualification ultérieure devra démontrer le chargement autorisé après installation, la mise à jour et la désinstallation, le SDK et les ABI exacts, la compatibilité des dépendances et la licence de chaque paquet.
