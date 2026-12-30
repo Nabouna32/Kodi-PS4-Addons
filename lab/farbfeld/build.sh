@@ -19,6 +19,9 @@ cc=(cc -std=c11 -O2 -Wall -Wextra -Werror -I"$MODULE_INCLUDE" -fsanitize=address
 "${cc[@]}" "$lab/host.c" -ldl -o "$tmp/host"
 "$tmp/host" "$tmp/decoder.so"
 if [[ ${1:-} == --orbis ]]; then
+  kodi=$(git -C "$MODULE_INCLUDE" rev-parse --show-toplevel)
+  [[ $(realpath "$MODULE_INCLUDE") == "$kodi/xbmc/addons/kodi-dev-kit/include" ]]
+  python3 -m scripts.ports audit-kodi "$kodi" "$(git -C "$kodi" rev-parse HEAD)"
   out=$(realpath -m "$2")
   bash "${KIT:?}/samples/module-check/build.sh" "$out" "$lab/decoder.c" libFarbfeld \
     ADDON_Create ADDON_GetTypeVersion ADDON_GetTypeMinVersion
