@@ -42,6 +42,18 @@ python3 scripts/channels.py derive ../Kodi-PS4 <commit> piers-22
 
 La commande écrit uniquement le JSON sur stdout. Comparer les contrats d'ABI avant d'ajouter un canal ou de changer un manifeste.
 
+## 🔄 Avant de changer de version Kodi
+
+Le schéma 2 de ports.json enregistre l’arbre Git complet des en-têtes publics du dev-kit. La CI vérifie que les deux manifestes désignent le même commit. Le contrôle local suivant compare un commit candidat aux références examinées, sans modifier les fichiers :
+
+```sh
+python3 -m scripts.ports audit-kodi ../Kodi-PS4 "$(git -C ../Kodi-PS4 rev-parse HEAD)"
+```
+
+La commande vérifie la génération, les 19 contrats d’API, les en-têtes (même à version inchangée), le registre, les dix sources, leurs licences et les fichiers de recette suivis. Une modification déclenche une revue. Une simple avancée de commit à contrat identique passe. Relire le diff des deux commandes de dérivation (`scripts/channels.py derive` et `python3 -m scripts.ports derive`) avant de changer les références ensemble. En cas d’incompatibilité, conserver le canal antérieur et ouvrir un canal distinct.
+
+La construction Orbis du témoin applique ce contrôle au HEAD du checkout fournissant les en-têtes, puis vérifie aussi les trois fichiers réellement utilisés par empreinte. La CI publique ne lit aucun dépôt privé. Un contrôle des sources ne qualifie ni l’ABI du runtime PS4 Kit ni les dépendances transitives ni l’exécution sur PS4.
+
 ## 🔎 Audit des archives (hors publication)
 
 ```sh

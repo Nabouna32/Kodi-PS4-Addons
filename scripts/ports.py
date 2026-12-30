@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 
+from . import channels
 from .channels import ROOT, SHA, require
 
 PORTS = {
@@ -64,14 +65,16 @@ def derive(repo, commit):
             "source_cache_hint": {"root": origin, "path": hint.format(commit=revision, version=version)},
             "recipe_files": recipe, "state": "source-port-static",
         }
-    manifest = {"schema": 1, "channel": "piers-22", "kodi_commit": commit,
+    devkit = git(repo, "rev-parse", f"{commit}:xbmc/addons/kodi-dev-kit/include/kodi").decode().strip()
+    manifest = {"schema": 2, "devkit_tree": devkit, "channel": "piers-22", "kodi_commit": commit,
                 "standalone_loader": "unqualified", "ports": ports}
     validate(manifest)
     return manifest
 
 
 def validate(manifest):
-    require(manifest["schema"] == 1 and manifest["channel"] == "piers-22", "Canal inconnu")
+    require(manifest["schema"] == 2 and manifest["channel"] == "piers-22", "Canal inconnu")
+    require(SHA.fullmatch(manifest["devkit_tree"]), "Arbre du dev-kit invalide")
     require(SHA.fullmatch(manifest["kodi_commit"]), "Référence Kodi invalide")
     require(manifest["standalone_loader"] == "unqualified", "Chargeur non qualifié")
     require(set(manifest["ports"]) == set(PORTS), "Les dix ports initiaux doivent être présents")
@@ -93,6 +96,40 @@ def validate(manifest):
                 f"toolchain/scripts/stage-{directory}.py" in files and
                 f"toolchain/{directory}/CMakeLists.txt" in files, "Recette incomplète")
         require(all(HEX64.fullmatch(digest) for digest in files.values()), "Empreintes recette invalides")
+
+
+def check_pair(channel, ports):
+    channels.validate(channel, "piers-22")
+    validate(ports)
+    require(channel["kodi"]["source_commit"] == ports["kodi_commit"],
+            "Les manifestes ne ciblent pas le même commit Kodi")
+
+
+def compare(channel, ports, candidate, recipes):
+    check_pair(channel, ports)
+    check_pair(candidate, recipes)
+    # A new commit alone does not invalidate the reviewed contract.
+    differences = []
+    if channel["binary_abi"] != candidate["binary_abi"]:
+        differences.append("versions ABI")
+    if dict(channel["kodi"], source_commit=None) != dict(candidate["kodi"], source_commit=None):
+        differences.append("version Kodi")
+    if ports["devkit_tree"] != recipes["devkit_tree"]:
+        differences.append("en-têtes du dev-kit")
+    for name in sorted(PORTS):
+        before, after = ports["ports"][name], recipes["ports"][name]
+        for field in sorted(before.keys() | after.keys()):
+            if field not in before or field not in after or before[field] != after[field]:
+                differences.append(f"{name}/{field}")
+    require(not differences, "Revue requise avant utilisation : " + ", ".join(differences))
+
+
+def audit_kodi(repo, commit, channel, ports):
+    recipes = derive(repo, commit)
+    candidate = channels.derive(channels.git_show(repo, commit, "version.txt"),
+                                channels.git_show(repo, commit, channels.HEADER),
+                                commit, "piers-22")
+    compare(channel, ports, candidate, recipes)
 
 
 def audit_archive(path, entry):
@@ -133,6 +170,9 @@ def main():
     derive_cmd.add_argument("repo", type=Path)
     derive_cmd.add_argument("commit")
     sub.add_parser("check")
+    kodi = sub.add_parser("audit-kodi")
+    kodi.add_argument("repo", type=Path)
+    kodi.add_argument("commit")
     audit = sub.add_parser("audit-sources")
     audit.add_argument("--cache", required=True, type=Path)
     audit.add_argument("--work", required=True, type=Path)
@@ -142,8 +182,12 @@ def main():
             print(json.dumps(derive(args.repo, args.commit), indent=2, sort_keys=True))
         else:
             manifest = json.loads((ROOT / "channels/piers-22/ports.json").read_text(encoding="utf-8"))
-            validate(manifest)
-            if args.command == "audit-sources":
+            channel = json.loads((ROOT / "channels/piers-22/channel.json").read_text(encoding="utf-8"))
+            check_pair(channel, manifest)
+            if args.command == "audit-kodi":
+                audit_kodi(args.repo, args.commit, channel, manifest)
+                print(f"{args.commit} : versions, dev-kit et dix recettes identiques, hors exécution")
+            elif args.command == "audit-sources":
                 check_archives(manifest, args.cache, args.work)
             else:
                 print("10 sources épinglées ; aucun module autonome qualifié")
